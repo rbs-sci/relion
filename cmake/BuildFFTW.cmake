@@ -79,7 +79,10 @@ else()
 	# Rather messy logic:
 	# We build double prec here but if double prec is not required, build single prec	
 	if (NOT FFTW_DOUBLE_REQUIRED)
-		set(ext_conf_flags_fft ${ext_conf_flags_fft} --enable-float --enable-sse)
+		set(ext_conf_flags_fft ${ext_conf_flags_fft} --enable-float)
+		if(TARGET_X86)
+			set(ext_conf_flags_fft ${ext_conf_flags_fft} --enable-sse)
+		endif()
 	endif()
 
 	externalproject_add(own_fftw_lib
@@ -109,7 +112,7 @@ else()
 		URL_MD5 ${FFTW_MD5}
 		DOWNLOAD_DIR ${FFTW_EXTERNAL_LIBS_TAR_DIRECTORY}
 		SOURCE_DIR ${FFTW_FFTW3_LIB_DIR}
-		CONFIGURE_COMMAND <SOURCE_DIR>/configure ${ext_conf_flags_fft}  --enable-float --enable-sse
+		CONFIGURE_COMMAND <SOURCE_DIR>/configure ${ext_conf_flags_fft}
 		INSTALL_DIR ${FFTW_EXTERNAL_PATH}/fftw3
 		BINARY_DIR ${FFTW_EXTERNAL_PATH}/fftw3
 		BUILD_COMMAND ${MAKE}
